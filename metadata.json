@@ -1,0 +1,6 @@
+{
+  "name": "AI Revenue Engine",
+  "description": "Autonomously detects, evaluates, prioritizes, and executes online income-generating opportunities using AI agent squads and LATAM localization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
