@@ -14,7 +14,7 @@ const PORT = 3000;
 let genAIClient: any = null;
 function getGenAIClient() {
   if (!genAIClient) {
-    const key = process.env.GEMINI_API_KEY;
+    const key = import.meta.env.vite_API_KEY;
     if (key && key !== "MY_GEMINI_API_KEY" && key.trim() !== "") {
       try {
         genAIClient = new GoogleGenAI({ apiKey: key });
