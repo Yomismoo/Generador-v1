@@ -4,6 +4,8 @@ import {
   auth, 
   loginWithGoogle, 
   logoutUser, 
+  loginWithEmail,
+  registerWithEmail,
   db, 
   collection, 
   getDocs, 
@@ -336,6 +338,14 @@ export function useRevenueEngine() {
     await loginWithGoogle();
   };
 
+  const triggerEmailSignIn = async (email: string, password: string) => {
+    await loginWithEmail(email, password);
+  };
+
+  const triggerEmailSignUp = async (email: string, password: string) => {
+    await registerWithEmail(email, password);
+  };
+
   const triggerSignOut = async () => {
     await logoutUser();
   };
@@ -527,6 +537,8 @@ export function useRevenueEngine() {
     savePaymentSettings,
     addRevenueLog,
     triggerGoogleSignIn,
+    triggerEmailSignIn,
+    triggerEmailSignUp,
     triggerSignOut,
     generateLeadsAI,
     generateOutreachAI,

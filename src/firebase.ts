@@ -4,7 +4,10 @@ import {
   GoogleAuthProvider, 
   signInWithPopup, 
   signOut, 
-  User 
+  User,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile
 } from 'firebase/auth';
 import { 
   getFirestore, 
@@ -45,7 +48,30 @@ export const loginWithGoogle = async (): Promise<User | null> => {
     return result.user;
   } catch (error) {
     console.error("Error signing in with Google: ", error);
-    return null;
+    throw error;
+  }
+};
+
+export const loginWithEmail = async (email: string, password: string): Promise<User | null> => {
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    return result.user;
+  } catch (error) {
+    console.error("Error signing in with Email: ", error);
+    throw error;
+  }
+};
+
+export const registerWithEmail = async (email: string, password: string): Promise<User | null> => {
+  try {
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    // Use the email name as a fallback displayName
+    const name = email.split('@')[0];
+    await updateProfile(result.user, { displayName: name });
+    return result.user;
+  } catch (error) {
+    console.error("Error registering with Email: ", error);
+    throw error;
   }
 };
 
